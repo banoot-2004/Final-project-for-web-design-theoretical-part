@@ -1,0 +1,212 @@
+@font-face {
+    font-family: 'IBM Plex Sans Arabic';
+    src: url('fonts/IBMPlexSansArabic-Regular.ttf');
+}
+
+@font-face {
+    font-family: 'IBM Plex Sans Arabic';
+    src: url('fonts/IBMPlexSansArabic-Bold.ttf');
+    font-weight: bold;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+    background-color: #f5f5f5;
+    color: #222;
+    line-height: 1.6;
+}
+
+header {
+    background-color: #3559a3;
+    color: white;
+    text-align: center;
+    padding: 22px 12px;
+}
+
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: 26px; }
+h2 { font-size: 23px; }
+h3 { font-size: 18px; }
+
+.container {
+    width: 92%;
+    max-width: 1000px;
+    margin: 0 auto 35px;
+}
+
+button, input {
+    font: inherit;
+    color: inherit;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+button:enabled { cursor: pointer; }
+
+/* مراحل الحجز */
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+    margin: 24px 0;
+}
+
+nav button {
+    padding: 5px 10px;
+    color: #555;
+    background: none;
+    border: none;
+    border-radius: 0;
+    border-bottom: 2px solid transparent;
+}
+
+nav .active, nav button:enabled:hover {
+    font-weight: bold;
+    border-color: #3559a3;
+    color: #3559a3;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+#info { color: #555; }
+
+/* المساقات والمحاضرون والأيام */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.cards[hidden] { display: none; }
+
+.cards button {
+    text-align: center;
+    padding: 24px 12px;
+    border-radius: 10px;
+}
+
+.cards strong {
+    display: block;
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.btn {
+    display: block;
+    background-color: #3559a3;
+    color: white;
+    padding: 8px 28px;
+    border-radius: 22px;
+    border: none;
+    width: fit-content;
+    margin: 20px auto 0;
+}
+
+.cards button:hover .btn, .btn:hover { background-color: #243f78; }
+
+.back {
+    margin-top: 20px;
+    padding: 4px 0;
+    background: none;
+    border: none;
+    color: #294f99;
+    text-decoration: underline;
+}
+
+/* المواعيد */
+.layout {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+#slots {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.slot {
+    padding: 6px 2px;
+    background-color: #e5f5e6;
+    color: #235d28;
+    border-color: #9cc59e;
+    border-radius: 12px;
+    line-height: 1.4;
+}
+
+.slot span { display: block; font-size: 14px; }
+.slot:enabled:hover { border-color: #3559a3; }
+
+.selected {
+    background-color: #3559a3;
+    color: white;
+    border-color: #3559a3;
+}
+
+.booked {
+    background-color: #ffe3e3;
+    border-color: #e7a3a3;
+    color: #a11e1e;
+}
+
+.break {
+    grid-column: 1 / -1;
+    padding: 5px;
+    background-color: #e3e3e3;
+    text-align: center;
+}
+
+/* بيانات الطالب */
+.panel {
+    background-color: white;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+}
+
+#hint, #success, form h3 { text-align: center; }
+#hint p, #success p { margin-top: 8px; }
+#success h3 { color: #235d28; }
+#savedTime { display: block; margin-top: 6px; }
+.selected-time { margin: 12px 0; }
+label { display: block; margin: 8px 0 3px; }
+input { width: 100%; padding: 6px 10px; }
+.error { display: block; color: #b01a1a; font-size: 14px; }
+
+/* الجوال والتابلت */
+@media (max-width: 850px) {
+    .layout { grid-template-columns: 1fr; gap: 18px; }
+}
+
+@media (max-width: 600px) {
+    h1 { font-size: 20px; }
+    h2 { font-size: 19px; }
+    nav { gap: 0; justify-content: space-between; margin: 15px 0; }
+    nav button { font-size: 14px; padding: 6px 2px; }
+    .cards { grid-template-columns: 1fr; gap: 12px; }
+    .cards button, .panel { padding: 15px; }
+    .btn { margin-top: 14px; }
+    #slots { gap: 5px; }
+    .slot { font-size: 13px; }
+}
+
+@media (max-width: 360px) {
+    #slots { grid-template-columns: repeat(2, 1fr); }
+}

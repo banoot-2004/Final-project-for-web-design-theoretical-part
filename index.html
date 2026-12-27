@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حجز موعد مناقشة المشروع النهائي</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>حجز مواعيد مناقشة المشاريع النهائية</h1>
+    </header>
+
+    <main class="container">
+        <!-- مراحل الحجز -->
+        <nav aria-label="مراحل الحجز">
+            <button class="active">1. المساق</button>
+            <button disabled>2. المحاضر</button>
+            <button disabled>3. اليوم</button>
+            <button disabled>4. الموعد</button>
+        </nav>
+
+        <section>
+            <div class="heading">
+                <h2 id="title">اختر المساق</h2>
+                <p id="info"></p>
+            </div>
+
+            <div id="choices" class="cards"></div>
+
+            <!-- المواعيد ونموذج الطالب -->
+            <div id="schedule" hidden>
+                <div class="layout">
+                    <div>
+                        <div class="row">
+                            <h3>الفترات الزمنية</h3>
+                            <span id="duration"></span>
+                        </div>
+                        <div id="slots"></div>
+                    </div>
+
+                    <div class="panel">
+                        <div id="hint">
+                            <h3>اختر فترة متاحة</h3>
+                            <p>سيظهر نموذج بيانات الطالب هنا.</p>
+                        </div>
+
+                        <form id="bookingForm" novalidate hidden>
+                            <h3>بيانات الطالب</h3>
+                            <p class="row selected-time">الموعد المختار <strong id="time" dir="ltr"></strong></p>
+
+                            <label for="fullName">الاسم الكامل</label>
+                            <input id="fullName" name="fullName" type="text" required minlength="3" maxlength="100"
+                                   pattern="[ء-غف-يa-zA-Z ]+" aria-describedby="nameError">
+                            <small id="nameError" class="error"></small>
+
+                            <label for="studentId">الرقم الجامعي</label>
+                            <input id="studentId" name="studentId" type="text" dir="ltr" inputmode="numeric"
+                                   required pattern="[0-9]{8}" placeholder="20260001" aria-describedby="idError">
+                            <small id="idError" class="error"></small>
+
+                            <label for="email">البريد الإلكتروني</label>
+                            <input id="email" name="email" type="email" dir="ltr" required maxlength="100"
+                                   placeholder="student@example.com" aria-describedby="emailError">
+                            <small id="emailError" class="error"></small>
+
+                            <label for="projectTitle">عنوان المشروع</label>
+                            <input id="projectTitle" name="projectTitle" type="text" required minlength="5"
+                                   maxlength="100" aria-describedby="titleError">
+                            <small id="titleError" class="error"></small>
+
+                            <button type="submit" class="btn">تأكيد الحجز</button>
+                        </form>
+
+                        <div id="success" role="status" hidden>
+                            <h3>تم تأكيد حجزك بنجاح</h3>
+                            <p id="summary"></p>
+                            <strong id="savedTime" dir="ltr"></strong>
+                            <button id="newBooking" class="btn">حجز موعد آخر</button>
+                        </div>
+                        <p id="warning" class="error" role="alert"></p>
+                    </div>
+                </div>
+            </div>
+
+            <button class="back" hidden></button>
+        </section>
+    </main>
+    <script src="booking.js"></script>
+</body>
+</html>
